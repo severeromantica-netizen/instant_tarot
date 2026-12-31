@@ -66,6 +66,11 @@
   <!-- ─────────────── 리딩 ─────────────── -->
   <section id="panel-reading" class="panel is-active">
 
+    <!-- 넓고 가로로 누운 화면에서는 .reading-cols가 좌우 2단이 된다.
+         그 밖에서는 지금처럼 위아래로 쌓인다 (style.css의 '좌우 2단' 절 참고). -->
+    <div class="reading-cols">
+    <div class="reading-aside">
+
     <div class="setup">
       <label class="field">
         <span>질문 <em>(선택)</em> &mdash; 예/아니오로 답할 질문은 권하지 않습니다</span>
@@ -90,11 +95,11 @@
         <legend>뽑는 방식</legend>
         <label class="radio">
           <input type="radio" name="drawmode" value="random" checked>
-          <span><strong>랜덤</strong> — 섞인 덱에서 무작위로 한 장</span>
+          <span><strong>랜덤</strong><span class="mode-desc"> — 섞인 덱에서 무작위로 한 장</span></span>
         </label>
         <label class="radio">
           <input type="radio" name="drawmode" value="pick">
-          <span><strong>숫자 지정</strong> — 남은 장수 안에서 몇 번째 카드인지 직접 입력</span>
+          <span><strong>숫자 지정</strong><span class="mode-desc"> — 남은 장수 안에서 몇 번째 카드인지 직접 입력</span></span>
         </label>
         <label class="check">
           <input type="checkbox" id="reversed-toggle" checked>
@@ -126,6 +131,10 @@
       </p>
     </div>
 
+    </div><!-- /.reading-aside -->
+
+    <div class="reading-main">
+
     <div id="table" class="table" aria-live="polite"></div>
     <div id="readout" class="readout"></div>
 
@@ -136,6 +145,9 @@
         <button id="btn-again" class="linkbtn">다른 타로 보기</button>
       </p>
     </div>
+
+    </div><!-- /.reading-main -->
+    </div><!-- /.reading-cols -->
   </section>
 
   <!-- ─────────────── 도감 ─────────────── -->
