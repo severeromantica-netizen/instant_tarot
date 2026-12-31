@@ -699,7 +699,7 @@ dialog.sheet::backdrop { background: #000000a6; backdrop-filter: blur(2px); }
      min-height       가로로 누운 폰 제외 (설정 칸이 약 560px)
      min-aspect-ratio 세로 태블릿 제외
    ──────────────────────────────────────────────────────────────── */
-@media (min-width: 900px) and (min-height: 600px) and (min-aspect-ratio: 5 / 4) {
+@media (min-width: 800px) and (min-height: 600px) and (min-aspect-ratio: 5 / 4) {
   :root {
     /* 사이드바에 내준 만큼 판이 좁아지지 않도록 본문 폭을 넓힌다 */
     --maxw: 1560px;
@@ -789,6 +789,17 @@ dialog.sheet::backdrop { background: #000000a6; backdrop-filter: blur(2px); }
 
   /* 한 줄 배치는 판 칸 가운데에 모아둔다 */
   .layout-row { max-width: 900px; margin-inline: auto; }
+}
+
+/* 2단이 막 시작되는 좁은 폭: 설정 칸을 줄여 판을 넓히고, 이름이 옆 카드에 닿지 않게 한다 */
+@media (min-width: 800px) and (max-width: 899.98px) and (min-height: 600px) and (min-aspect-ratio: 5 / 4) {
+  .reading-cols { gap: 14px; }
+  .reading-aside { width: 276px; }
+  .reading-aside .setup { padding-inline: 12px; }
+  .reading-aside .field-group { padding-inline: 8px; }
+  .reading-aside .radio, .reading-aside .check { gap: 4px; font-size: 12px; }
+  .reading-aside .actions .btn { padding-inline: 4px; font-size: 13px; }
+  .layout-free .slot-label { font-size: 10.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
